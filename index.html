@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Tatú Invest 🦔</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<style>
+body{
+  background:#0b0f14;
+  color:#00eaff;
+  font-family:Arial;
+  padding:20px;
+}
+button{
+  padding:10px;
+  background:#00eaff;
+  border:none;
+  font-weight:bold;
+}
+#empresa{
+  margin-top:15px;
+  border:1px solid #00eaff;
+  padding:15px;
+  display:none;
+}
+</style>
+</head>
+<body>
+
+<button onclick="mostrarEmpresa()">📊 Petrobras</button>
+<div id="empresa"></div>
+
+<script>
+const API = "http://SEU-IP:3000";
+
+async function mostrarEmpresa(){
+  const r = await fetch(`${API}/empresa/PETR4.SA`);
+  const d = await r.json();
+
+  document.getElementById("empresa").innerHTML = `
+    <div><b>Ação:</b> ${d.ticker}</div>
+    <div><b>Status:</b> ${d.status}</div>
+    <div><b>Valor:</b> R$ ${d.valor}</div>
+    <div><b>6 meses:</b> ${d.ganho6m}%</div>
+  `;
+  document.getElementById("empresa").style.display="block";
+}
+
+setInterval(mostrarEmpresa, 5000);
+</script>
+
+</body>
+</html>
